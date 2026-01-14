@@ -14,6 +14,7 @@ class uploadtable(models.Model):
     uid=models.ForeignKey(regtable,on_delete=models.CASCADE)
     uploadfile=models.FileField(upload_to='uploads/')
     result=models.CharField(max_length=150)
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
 

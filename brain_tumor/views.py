@@ -6,6 +6,11 @@ from  django.core.files.storage import FileSystemStorage
 # SESSION
 from django.conf import settings
 from .models import *
+# ML imports
+import os
+import tensorflow as tf
+from PIL import Image
+import numpy as np
 
 def first(request):
     return render(request,'index.html')
@@ -91,5 +96,40 @@ def addupload(request):
         # Save via model FileField (stores to MEDIA_ROOT/uploads/)
         record = uploadtable(uid=user, uploadfile=file, result='Pending')
         record.save()
-        return render(request, 'upload.html', { 'message': 'File uploaded successfully.' })
+        
+        # Load model and predict
+        model_path = os.path.join(settings.BASE_DIR, 'ML', 'xception_model.h5')
+        model = tf.keras.models.load_model(model_path)
+        
+        img = Image.open(record.uploadfile.path)
+        resized_img = img.resize((299, 299))
+        img_array = np.asarray(resized_img)
+        img_array = np.expand_dims(img_array, axis=0)
+        img_array = img_array / 255.0
+        predictions = model.predict(img_array)
+        classes = ['glioma', 'meningioma', 'notumor', 'pituitary']
+        predicted_class = classes[np.argmax(predictions[0])]
+        
+        record.result = predicted_class
+        record.save()
+        
+        return render(request, 'upload.html', { 'message': f'File uploaded successfully. Prediction: {predicted_class}' })
     return redirect(upload)
+
+def view_predictions(request):
+    if request.session.get('admin'):
+        # Admin view: show all predictions
+        predictions = uploadtable.objects.select_related('uid').order_by('-id')
+        is_admin = True
+    elif request.session.get('uid'):
+        # User view: show only their predictions
+        uid = request.session['uid']
+        try:
+            user = regtable.objects.get(id=uid)
+        except regtable.DoesNotExist:
+            return redirect(login)
+        predictions = uploadtable.objects.filter(uid=user).order_by('-id')
+        is_admin = False
+    else:
+        return redirect(login)
+    return render(request, 'view_predictions.html', {'predictions': predictions, 'is_admin': is_admin})

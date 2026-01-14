@@ -37,12 +37,14 @@ https://templatemo.com/tm-599-noir-fashion
                 {% if request.session.admin %}
                 <li><a href="http://127.0.0.1:8000/index" class="nav-link active">Home</a></li>
                 <li><a href="http://127.0.0.1:8000/v_users" class="nav-link">User</a></li>
+                <li><a href="http://127.0.0.1:8000/view_predictions" class="nav-link">View Predictions</a></li>
                 <li><a href="http://127.0.0.1:8000/logout" class="nav-link">Logout</a></li>
                 {% elif request.session.uid %}
                                 <li><a href="http://127.0.0.1:8000/index" class="nav-link active">Home</a></li>
 
                 <li><a href="http://127.0.0.1:8000/profile" class="nav-link">Profile</a></li>
                 <li><a href="http://127.0.0.1:8000/upload" class="nav-link">Upload</a></li>
+                <li><a href="http://127.0.0.1:8000/view_predictions" class="nav-link">View Predictions</a></li>
                                 <li><a href="http://127.0.0.1:8000/logout" class="nav-link">Logout</a></li>
 
                 {% else %}

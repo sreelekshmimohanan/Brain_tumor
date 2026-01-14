@@ -1,0 +1,35 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+<section class="collections" id="collections">
+    <div class="section-header">
+        <h2 class="section-title">{% if is_admin %}All Predictions{% else %}Your Predictions{% endif %}</h2>
+        <p class="section-subtitle">{% if is_admin %}View all brain tumor classification results{% else %}View your brain tumor classification results{% endif %}</p>
+    </div>
+
+    <div class="grid" id="predictionsGrid">
+        {% for prediction in predictions %}
+        <div class="collection-card">
+            <div class="collection-thumbnail">
+                <img src="{{ prediction.uploadfile.url }}" alt="Uploaded MRI Image">
+            </div>
+            <div class="card-content">
+                <span class="card-badge">{{ prediction.result|title }}</span>
+                <h3 class="card-title">Prediction Result</h3>
+                <p class="card-subtitle">Classification: {{ prediction.result }}</p>
+                {% if is_admin %}
+                <p class="card-price">User: {{ prediction.uid.name }} ({{ prediction.uid.email }})</p>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-predictions">
+            <p>No predictions found. <a href="{% url 'upload' %}">Upload an image</a> to get started.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% include 'footer.html' %}
+{% endblock %}

@@ -5,22 +5,28 @@
  <section class="contact" id="contact">
         <div class="contact-container">
             <div class="contact-header">
-                <h2 class="section-title">Upload</h2>
-                <p class="section-subtitle">Upload your file</p>
+                <h2 class="section-title">Upload MRI Image</h2>
+                <p class="section-subtitle">Upload your MRI scan for brain tumor classification</p>
             </div>
             
             <div class="contact-content">
 
+                {% if message %}
+                <div class="alert alert-success" style="background-color: #d4edda; color: #155724; padding: 10px; border: 1px solid #c3e6cb; border-radius: 5px; margin-bottom: 20px; text-align: center;">
+                    {{ message }}
+                </div>
+                {% endif %}
+
                 <div class="contact-form-wrapper">
-                    <form id="registerForm" method="POST" action="{% url 'addupload' %}">
+                    <form id="uploadForm" method="POST" enctype="multipart/form-data" action="{% url 'addupload' %}">
                         {% csrf_token %}
-                       
                         
                         <div class="form-group">
-                            <label for="upload">Upload</label>
-                            <input type="file" id="upload" name="uploadfile" required>
+                            <label for="upload">Select MRI Image</label>
+                            <input type="file" id="upload" name="uploadfile" accept="image/*" required>
+                            <small style="color: #666; display: block; margin-top: 5px;">Supported formats: JPG, PNG, JPEG. Please upload clear MRI scans.</small>
                         </div>
-                        <button type="submit" class="form-submit">upload</button>
+                        <button type="submit" class="form-submit">Upload & Predict</button>
                     </form>
                 </div>
 

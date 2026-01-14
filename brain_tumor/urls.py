@@ -14,9 +14,8 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, re_path
 from . import views
-from django.conf.urls import url
 from django.conf import settings
 from django.conf.urls.static import static
 
@@ -36,6 +35,7 @@ urlpatterns = [
 
     path('upload/',views.upload, name='upload'),
     path('addupload/',views.addupload, name='addupload'),
+    path('view_predictions/',views.view_predictions, name='view_predictions'),
 
     path('logout/',views.logout),
     path('admin/', admin.site.urls),
