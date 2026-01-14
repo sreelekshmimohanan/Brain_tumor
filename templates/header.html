@@ -1,0 +1,118 @@
+
+  {% load static %}
+{% block content %}
+  
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Detection</title>
+    <link rel="stylesheet" href="{% static 'css/templatemo-noir-fashion.css' %}">
+<!-- 
+TemplateMo 599 Noir Fashion
+https://templatemo.com/tm-599-noir-fashion
+-->
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index" class="logo-link">
+                <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff3366;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <polygon points="50,10 20,50 50,90 80,50" fill="none" stroke="url(#logoGrad)" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="5" fill="url(#logoGrad)"/>
+                </svg>
+                <span class="logo-text">Brain</span>
+            </a>
+            <ul class="nav-links">
+                {% if request.session.admin %}
+                <li><a href="http://127.0.0.1:8000/index" class="nav-link active">Home</a></li>
+                <li><a href="http://127.0.0.1:8000/v_users" class="nav-link">User</a></li>
+                <li><a href="http://127.0.0.1:8000/logout" class="nav-link">Logout</a></li>
+                {% elif request.session.uid %}
+                                <li><a href="http://127.0.0.1:8000/index" class="nav-link active">Home</a></li>
+
+                <li><a href="http://127.0.0.1:8000/profile" class="nav-link">Profile</a></li>
+                <li><a href="http://127.0.0.1:8000/upload" class="nav-link">Upload</a></li>
+                                <li><a href="http://127.0.0.1:8000/logout" class="nav-link">Logout</a></li>
+
+                {% else %}
+                <li><a href="http://127.0.0.1:8000/index" class="nav-link active">Home</a></li>
+                                        <li><a href="http://127.0.0.1:8000/register" class="nav-link">Register</a></li>
+                        <li><a href="http://127.0.0.1:8000/login" class="nav-cta">Get In Touch</a></li>
+                {% endif %}
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <ul class="mobile-nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#featured">Featured</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="hero-badge">New Collection 2025</div>
+                <h1 class="hero-title">
+                    <span class="line"><span>Brain</span></span>
+                    <span class="line"><span>Tumor <span class="accent"></span></span></span>
+                    <span class="line"><span>Detection</span></span>
+                </h1>
+               
+                
+               
+            </div>
+            <div class="hero-right">
+                <div class="hero-image-wrapper">
+                    <div class="hero-carousel">
+                        <div class="carousel-slide active">
+                            <img src="{% static 'images/noir-fashion-hero-01.avif' %}" alt="Fashion Model 1">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="{% static 'images/noir-fashion-hero-02.avif' %}" alt="Fashion Model 2">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="{% static 'images/noir-fashion-hero-03.avif' %}" alt="Fashion Model 3">
+                        </div>
+                        <div class="carousel-overlay"></div>
+                        <div class="carousel-indicators">
+                            <span class="indicator active" data-slide="0"></span>
+                            <span class="indicator" data-slide="1"></span>
+                            <span class="indicator" data-slide="2"></span>
+                        </div>
+                    </div>
+                    <div class="floating-tags">
+                        <div class="tag">Limited Edition</div>
+                        <div class="tag">Handcrafted</div>
+                        <div class="tag">Premium Quality</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+
+   {% endblock %} 

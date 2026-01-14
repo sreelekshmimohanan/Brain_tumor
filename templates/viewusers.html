@@ -1,0 +1,50 @@
+                      
+                {% load static %}
+{% block content %}
+{% include 'header.html' %}      
+                      
+                       <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-header">
+                      
+                      <div class="container py-5">
+    <div class="section-header">
+        <h2 class="section-title">Registered Users</h2>
+        <p class="section-subtitle">A quick view of all accounts</p>
+        <div style="margin-top:12px;color:var(--text-muted)">Total: {{ result|length }} users</div>
+    </div>
+
+    <div class="user-grid">
+        {% for user in result %}
+        <div class="user-card">
+            <div class="user-card-header">
+                <div class="user-avatar">{{ user.name|slice:":1"|upper }}</div>
+                <div class="user-meta">
+                    <div class="user-name">{{ user.name }}</div>
+                    <div class="user-email">{{ user.email }}</div>
+                </div>
+            </div>
+            <div class="user-card-body">
+                <div class="user-field"><span>Phone</span><strong>{{ user.phone_number }}</strong></div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No users found.</p>
+        {% endfor %}
+    </div>
+</div>
+                            </div>
+                      </div>
+
+
+
+                 
+            </div>
+            
+           
+            </div>
+        </div>
+    </section>
+                {% include 'footer.html' %}
+
+                {% endblock %}

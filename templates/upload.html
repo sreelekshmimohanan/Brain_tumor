@@ -1,0 +1,38 @@
+
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+ <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-header">
+                <h2 class="section-title">Upload</h2>
+                <p class="section-subtitle">Upload your file</p>
+            </div>
+            
+            <div class="contact-content">
+
+                <div class="contact-form-wrapper">
+                    <form id="registerForm" method="POST" action="{% url 'addupload' %}">
+                        {% csrf_token %}
+                       
+                        
+                        <div class="form-group">
+                            <label for="upload">Upload</label>
+                            <input type="file" id="upload" name="uploadfile" required>
+                        </div>
+                        <button type="submit" class="form-submit">upload</button>
+                    </form>
+                </div>
+
+
+
+                 
+            </div>
+            
+           
+            </div>
+        </div>
+    </section>
+                {% include 'footer.html' %}
+
+                {% endblock %}
