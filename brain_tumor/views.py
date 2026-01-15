@@ -119,17 +119,96 @@ def addupload(request):
 def view_predictions(request):
     if request.session.get('admin'):
         # Admin view: show all predictions
-        predictions = uploadtable.objects.select_related('uid').order_by('-id')
+        predictions = uploadtable.objects.select_related('uid', 'patient').order_by('-id')
         is_admin = True
+        grouped_predictions = None
     elif request.session.get('uid'):
-        # User view: show only their predictions
+        # User view: show only their predictions grouped by patient
         uid = request.session['uid']
         try:
             user = regtable.objects.get(id=uid)
         except regtable.DoesNotExist:
             return redirect(login)
-        predictions = uploadtable.objects.filter(uid=user).order_by('-id')
+        predictions = uploadtable.objects.filter(uid=user).select_related('patient').order_by('-id')
         is_admin = False
+        # Group by patient
+        grouped_predictions = {}
+        for pred in predictions:
+            patient_name = pred.patient.name if pred.patient else 'No Patient'
+            if patient_name not in grouped_predictions:
+                grouped_predictions[patient_name] = []
+            grouped_predictions[patient_name].append(pred)
     else:
         return redirect(login)
-    return render(request, 'view_predictions.html', {'predictions': predictions, 'is_admin': is_admin})
+    return render(request, 'view_predictions.html', {'predictions': predictions, 'is_admin': is_admin, 'grouped_predictions': grouped_predictions})
+
+def add_patients(request):
+    uid = request.session.get('uid')
+    if not uid:
+        return redirect(login)
+    return render(request, 'add_patients.html')
+
+def addpatient(request):
+    uid = request.session.get('uid')
+    if not uid:
+        return redirect(login)
+    if request.method == "POST":
+        name = request.POST.get('name')
+        age = request.POST.get('age')
+        dob = request.POST.get('dob')
+        try:
+            user = regtable.objects.get(id=uid)
+        except regtable.DoesNotExist:
+            return redirect(login)
+        patient = Patient(uid=user, name=name, age=age, dob=dob)
+        patient.save()
+        return render(request, 'add_patients.html', {'message': 'Patient added successfully.'})
+    return redirect(add_patients)
+
+def view_patients(request):
+    uid = request.session.get('uid')
+    if not uid:
+        return redirect(login)
+    try:
+        user = regtable.objects.get(id=uid)
+    except regtable.DoesNotExist:
+        return redirect(login)
+    patients = Patient.objects.filter(uid=user).order_by('-created_at')
+    return render(request, 'view_patients.html', {'patients': patients})
+
+def add_multiple_uploads(request):
+    uid = request.session.get('uid')
+    if not uid:
+        return redirect(login)
+    if request.method == "POST":
+        patient_id = request.POST.get('patient_id')
+        images = request.FILES.getlist('images')
+        if not images:
+            return redirect(view_patients)
+        try:
+            user = regtable.objects.get(id=uid)
+            patient = Patient.objects.get(id=patient_id, uid=user)
+        except (regtable.DoesNotExist, Patient.DoesNotExist):
+            return redirect(login)
+        
+        model_path = os.path.join(settings.BASE_DIR, 'ML', 'xception_model.h5')
+        model = tf.keras.models.load_model(model_path)
+        classes = ['glioma', 'meningioma', 'notumor', 'pituitary']
+        
+        for image in images:
+            record = uploadtable(uid=user, patient=patient, uploadfile=image, result='Pending')
+            record.save()
+            
+            img = Image.open(record.uploadfile.path)
+            resized_img = img.resize((299, 299))
+            img_array = np.asarray(resized_img)
+            img_array = np.expand_dims(img_array, axis=0)
+            img_array = img_array / 255.0
+            predictions = model.predict(img_array)
+            predicted_class = classes[np.argmax(predictions[0])]
+            
+            record.result = predicted_class
+            record.save()
+        
+        return redirect(view_patients)
+    return redirect(view_patients)

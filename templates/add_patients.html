@@ -1,0 +1,54 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+<section class="contact" id="contact">
+    <div class="contact-container">
+        <div class="contact-header">
+            <h2 class="section-title">Add Patient</h2>
+            <p class="section-subtitle">Add patient details for records</p>
+        </div>
+        
+        <div class="contact-content">
+
+            {% if message %}
+            <div class="alert alert-success" style="background-color: #d4edda; color: #155724; padding: 10px; border: 1px solid #c3e6cb; border-radius: 5px; margin-bottom: 20px; text-align: center;">
+                {{ message }}
+            </div>
+            {% endif %}
+
+            <div class="contact-form-wrapper">
+                <form id="addPatientForm" method="POST" action="{% url 'addpatient' %}">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label for="name">Patient Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter patient name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" placeholder="Enter age" min="1" max="120" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    
+                    <button type="submit" class="form-submit">Add Patient</button>
+                </form>
+            </div>
+
+
+
+                 
+        </div>
+        
+       
+        </div>
+    </div>
+</section>
+
+{% include 'footer.html' %}
+{% endblock %}

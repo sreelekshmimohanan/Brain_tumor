@@ -36,6 +36,10 @@ urlpatterns = [
     path('upload/',views.upload, name='upload'),
     path('addupload/',views.addupload, name='addupload'),
     path('view_predictions/',views.view_predictions, name='view_predictions'),
+    path('add_patients/',views.add_patients, name='add_patients'),
+    path('addpatient/',views.addpatient, name='addpatient'),
+    path('view_patients/',views.view_patients, name='view_patients'),
+    path('add_multiple_uploads/',views.add_multiple_uploads, name='add_multiple_uploads'),
 
     path('logout/',views.logout),
     path('admin/', admin.site.urls),

@@ -1,0 +1,57 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+<section class="collections" id="collections">
+    <div class="section-header">
+        <h2 class="section-title">Your Patients</h2>
+        <p class="section-subtitle">View your added patient records</p>
+    </div>
+
+    <div class="grid" id="patientsGrid">
+        {% for patient in patients %}
+        <div class="collection-card">
+            <div class="card-content">
+                <span class="card-badge">Patient</span>
+                <h3 class="card-title">{{ patient.name }}</h3>
+                <p class="card-subtitle">Age: {{ patient.age }}</p>
+                <p class="card-price">DOB: {{ patient.dob|date:"M d, Y" }}</p>
+                <p class="card-price">Added: {{ patient.created_at|date:"M d, Y" }}</p>
+            </div>
+            <div class="upload-section" style="margin-top: 10px;">
+                <button type="button" onclick="toggleUpload({{ patient.id }})" class="form-submit" style="width: 100%;">Upload Images for {{ patient.name }}</button>
+                <div id="upload-form-{{ patient.id }}" style="display: none; margin-top: 10px;">
+                    <form method="POST" enctype="multipart/form-data" action="{% url 'add_multiple_uploads' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="patient_id" value="{{ patient.id }}">
+                        <div class="form-group">
+                            <label for="images-{{ patient.id }}">Select Multiple MRI Images</label>
+                            <input type="file" id="images-{{ patient.id }}" name="images" multiple accept="image/*" required>
+                            <small style="color: #666; display: block; margin-top: 5px;">You can select multiple images at once.</small>
+                        </div>
+                        <button type="submit" class="form-submit">Upload & Predict</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-predictions">
+            <p>No patients found. <a href="{% url 'add_patients' %}">Add a patient</a> to get started.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% include 'footer.html' %}
+{% endblock %}
+
+<script>
+function toggleUpload(patientId) {
+    var form = document.getElementById('upload-form-' + patientId);
+    if (form.style.display === 'none') {
+        form.style.display = 'block';
+    } else {
+        form.style.display = 'none';
+    }
+}
+</script>

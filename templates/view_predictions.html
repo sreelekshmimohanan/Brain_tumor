@@ -5,9 +5,10 @@
 <section class="collections" id="collections">
     <div class="section-header">
         <h2 class="section-title">{% if is_admin %}All Predictions{% else %}Your Predictions{% endif %}</h2>
-        <p class="section-subtitle">{% if is_admin %}View all brain tumor classification results{% else %}View your brain tumor classification results{% endif %}</p>
+        <p class="section-subtitle">{% if is_admin %}View all brain tumor classification results{% else %}View your brain tumor classification results grouped by patient{% endif %}</p>
     </div>
 
+    {% if is_admin %}
     <div class="grid" id="predictionsGrid">
         {% for prediction in predictions %}
         <div class="collection-card">
@@ -25,10 +26,40 @@
         </div>
         {% empty %}
         <div class="no-predictions">
-            <p>No predictions found. <a href="{% url 'upload' %}">Upload an image</a> to get started.</p>
+            <p>No predictions found.</p>
         </div>
         {% endfor %}
     </div>
+    {% else %}
+    {% for patient_name, preds in grouped_predictions.items %}
+    <div class="patient-section" style="margin-bottom: 40px;">
+        <h3 style="text-align: center; margin-bottom: 20px;">Patient: {{ patient_name }}</h3>
+        <div class="grid" id="predictionsGrid">
+            {% for prediction in preds %}
+            <div class="collection-card">
+                <div class="collection-thumbnail">
+                    <img src="{{ prediction.uploadfile.url }}" alt="Uploaded MRI Image">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">{{ prediction.result|title }}</span>
+                    <h3 class="card-title">Prediction Result</h3>
+                    <p class="card-subtitle">Classification: {{ prediction.result }}</p>
+                    <p class="card-price">Uploaded: {{ prediction.created_at|date:"M d, Y H:i" }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-predictions">
+                <p>No predictions for this patient.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="no-predictions">
+        <p>No predictions found. <a href="{% url 'upload' %}">Upload an image</a> to get started.</p>
+    </div>
+    {% endfor %}
+    {% endif %}
 </section>
 
 {% include 'footer.html' %}

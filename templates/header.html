@@ -31,7 +31,7 @@ https://templatemo.com/tm-599-noir-fashion
                     <polygon points="50,10 20,50 50,90 80,50" fill="none" stroke="url(#logoGrad)" stroke-width="3"/>
                     <circle cx="50" cy="50" r="5" fill="url(#logoGrad)"/>
                 </svg>
-                <span class="logo-text">Brain</span>
+                <span class="logo-text">Brain Tumor</span>
             </a>
             <ul class="nav-links">
                 {% if request.session.admin %}
@@ -43,14 +43,16 @@ https://templatemo.com/tm-599-noir-fashion
                                 <li><a href="http://127.0.0.1:8000/index" class="nav-link active">Home</a></li>
 
                 <li><a href="http://127.0.0.1:8000/profile" class="nav-link">Profile</a></li>
-                <li><a href="http://127.0.0.1:8000/upload" class="nav-link">Upload</a></li>
+                <li><a href="http://127.0.0.1:8000/add_patients" class="nav-link">Add Patients</a></li>
+                <li><a href="http://127.0.0.1:8000/view_patients" class="nav-link">View Patients</a></li>
+                <!--<li><a href="http://127.0.0.1:8000/upload" class="nav-link">Upload</a></li>-->
                 <li><a href="http://127.0.0.1:8000/view_predictions" class="nav-link">View Predictions</a></li>
                                 <li><a href="http://127.0.0.1:8000/logout" class="nav-link">Logout</a></li>
 
                 {% else %}
                 <li><a href="http://127.0.0.1:8000/index" class="nav-link active">Home</a></li>
                                         <li><a href="http://127.0.0.1:8000/register" class="nav-link">Register</a></li>
-                        <li><a href="http://127.0.0.1:8000/login" class="nav-cta">Get In Touch</a></li>
+                        <li><a href="http://127.0.0.1:8000/login" class="nav-cta">Login</a></li>
                 {% endif %}
             </ul>
             <div class="menu-toggle" id="menuToggle">
@@ -88,13 +90,13 @@ https://templatemo.com/tm-599-noir-fashion
                 <div class="hero-image-wrapper">
                     <div class="hero-carousel">
                         <div class="carousel-slide active">
-                            <img src="{% static 'images/noir-fashion-hero-01.avif' %}" alt="Fashion Model 1">
+                            <img src="{% static 'images/image_1.webp' %}" alt="Fashion Model 1">
                         </div>
                         <div class="carousel-slide">
-                            <img src="{% static 'images/noir-fashion-hero-02.avif' %}" alt="Fashion Model 2">
+                            <img src="{% static 'images/image_2.jpg' %}" alt="Fashion Model 2">
                         </div>
                         <div class="carousel-slide">
-                            <img src="{% static 'images/noir-fashion-hero-03.avif' %}" alt="Fashion Model 3">
+                            <img src="{% static 'images/image_3.jpg' %}" alt="Fashion Model 3">
                         </div>
                         <div class="carousel-overlay"></div>
                         <div class="carousel-indicators">
